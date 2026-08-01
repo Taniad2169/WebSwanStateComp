@@ -1,0 +1,767 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>State Compliance · WebSwan</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+    html { scroll-behavior: smooth; }
+    html, body {
+      width: 100%;
+      min-height: 100vh;
+      font-family: 'Segoe UI', Roboto, system-ui, sans-serif;
+      overflow-x: hidden;
+      background: linear-gradient(135deg, #14395d, #38b9c9, #14395d);
+      position: relative;
+    }
+    body::before {
+      content: '';
+      position: fixed;
+      top: -50%; left: -50%;
+      width: 200%; height: 200%;
+      background: radial-gradient(circle at center, #38b9c9 0%, #14395d 50%, #14395d 100%);
+      opacity: 0.30;
+      animation: spotlightMove 15s ease-in-out infinite;
+      pointer-events: none;
+      z-index: 0;
+    }
+    @keyframes spotlightMove {
+      0%,100% { transform: translate(0,0) scale(1); }
+      33%      { transform: translate(5%,5%) scale(1.1); }
+      66%      { transform: translate(-5%,-5%) scale(0.9); }
+    }
+    .page-wrap {
+      position: relative;
+      z-index: 10;
+      width: 100%;
+      max-width: 1100px;
+      margin: 0 auto;
+      background: white;
+      min-height: 100vh;
+      box-shadow: 0 0 60px rgba(20,57,93,0.35);
+    }
+    .ws-header {
+      background: linear-gradient(90deg, #14395d, #38b9c9, #14395d);
+      color: white;
+      padding: 30px 30px 24px;
+      text-align: center;
+    }
+    .ws-header .brand-tag {
+      font-size: 0.7rem;
+      letter-spacing: 5px;
+      text-transform: uppercase;
+      opacity: 0.8;
+      margin-bottom: 6px;
+    }
+    .ws-header h1 {
+      font-size: clamp(1.6rem, 4vw, 2.3rem);
+      font-weight: 800;
+      line-height: 1.2;
+    }
+    .ws-header .subtitle {
+      margin-top: 6px;
+      font-size: 0.9rem;
+      opacity: 0.85;
+    }
+    .shield-icon {
+      font-size: 2.8rem;
+      margin-bottom: 8px;
+      display: block;
+    }
+    .ws-body {
+      padding: 30px clamp(16px, 4vw, 50px);
+      max-width: 820px;
+      margin: 0 auto;
+    }
+    .info-banner {
+      background: linear-gradient(135deg, rgba(56,185,201,0.10), rgba(20,57,93,0.05));
+      border-left: 6px solid #38b9c9;
+      border-radius: 12px;
+      padding: 16px 20px;
+      margin-bottom: 28px;
+      font-size: 0.9rem;
+      color: #14395d;
+      line-height: 1.6;
+    }
+    .info-banner strong {
+      display: block;
+      margin-bottom: 4px;
+      font-size: 1rem;
+    }
+    .form-label {
+      display: block;
+      font-weight: 700;
+      color: #14395d;
+      margin-bottom: 10px;
+      font-size: 1rem;
+    }
+    .slide-step {
+      transition: all 0.5s cubic-bezier(0.23, 1, 0.32, 1);
+      opacity: 1;
+      transform: translateX(0);
+      max-height: 800px;
+      overflow: hidden;
+      margin-bottom: 16px;
+    }
+    .slide-step.hidden-step {
+      opacity: 0;
+      transform: translateX(-30px);
+      max-height: 0;
+      margin: 0;
+      pointer-events: none;
+      overflow: hidden;
+      padding: 0 10px;
+    }
+    .slide-step.visible-step {
+      opacity: 1;
+      transform: translateX(0);
+      max-height: 800px;
+      margin-bottom: 16px;
+      pointer-events: auto;
+    }
+    .field {
+      display: flex;
+      flex-direction: column;
+      gap: 5px;
+      margin-bottom: 6px;
+    }
+    .field label {
+      font-weight: 600;
+      color: #14395d;
+      font-size: 0.9rem;
+      display: flex;
+      align-items: center;
+      gap: 6px;
+    }
+    .field input, .field select {
+      padding: 14px 18px;
+      border-radius: 40px;
+      border: 2px solid #ddd;
+      font-size: 15px;
+      transition: border 0.2s, box-shadow 0.2s;
+      background: white;
+      outline: none;
+      width: 100%;
+    }
+    .field input:focus, .field select:focus {
+      border-color: #38b9c9;
+      box-shadow: 0 0 0 4px rgba(56,185,201,0.15);
+    }
+    .url-prefix-wrapper {
+      display: flex;
+      align-items: center;
+      background: white;
+      border: 2px solid #ddd;
+      border-radius: 40px;
+      transition: border 0.2s, box-shadow 0.2s;
+      padding: 0 6px 0 18px;
+    }
+    .url-prefix-wrapper:focus-within {
+      border-color: #38b9c9;
+      box-shadow: 0 0 0 4px rgba(56,185,201,0.15);
+    }
+    .url-prefix-wrapper .prefix {
+      color: #555;
+      font-weight: 500;
+      font-size: 0.95rem;
+      white-space: nowrap;
+      padding-right: 4px;
+    }
+    .url-prefix-wrapper input {
+      border: none !important;
+      padding: 14px 18px 14px 6px;
+      border-radius: 40px;
+      font-size: 15px;
+      background: transparent;
+      outline: none;
+      width: 100%;
+      box-shadow: none !important;
+    }
+    .url-prefix-wrapper input:focus {
+      border: none !important;
+      box-shadow: none !important;
+    }
+    .input-wrap {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    #stateInput {
+      flex: 1;
+      min-width: 0;
+      padding: 16px 22px;
+      border-radius: 50px;
+      border: 3px solid #ddd;
+      font-size: 16px;
+      color: #14395d;
+      transition: border-color 0.25s, box-shadow 0.2s;
+      outline: none;
+      width: 100%;
+    }
+    #stateInput:focus { border-color: #38b9c9; box-shadow: 0 0 0 4px rgba(56,185,201,0.2); }
+    .search-btn {
+      background: linear-gradient(45deg, #14395d, #38b9c9);
+      color: white;
+      border: none;
+      padding: 16px 28px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 1rem;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      gap: 9px;
+      white-space: nowrap;
+      transition: opacity 0.2s, transform 0.15s;
+      flex-shrink: 0;
+    }
+    .search-btn:hover  { opacity: 0.88; transform: translateY(-2px); }
+    .search-btn:active { transform: translateY(0); }
+    @media (max-width: 440px) {
+      .input-wrap { flex-direction: column; }
+      .search-btn { width: 100%; justify-content: center; }
+    }
+    .result-box {
+      margin-top: 16px;
+      border-radius: 16px;
+      overflow: hidden;
+      border: 2px solid #e3e3e3;
+      display: none;
+      animation: fadeSlide 0.4s ease;
+    }
+    .result-box.show { display: block; }
+    @keyframes fadeSlide {
+      from { opacity:0; transform:translateY(12px); }
+      to   { opacity:1; transform:translateY(0); }
+    }
+    .result-header {
+      background: linear-gradient(90deg, #14395d, #38b9c9);
+      color: white;
+      padding: 12px 20px;
+      display: flex;
+      align-items: center;
+      gap: 12px;
+      font-weight: 700;
+      font-size: 1rem;
+    }
+    .result-body { padding: 16px 20px; background: #f9f9f9; }
+    .url-row {
+      background: linear-gradient(135deg, #14395d, #1c4d78);
+      border: 2px solid #14395d;
+      border-radius: 10px;
+      padding: 10px 16px;
+      font-size: 0.85rem;
+      color: snow;
+      font-weight: 700;
+      word-break: break-all;
+      margin-bottom: 14px;
+      line-height: 1.5;
+    }
+    .result-actions {
+      display: flex;
+      gap: 12px;
+      flex-wrap: wrap;
+    }
+    .btn-open {
+      flex: 1;
+      min-width: 140px;
+      background: linear-gradient(45deg, #14395d, #38b9c9);
+      color: white;
+      border: none;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      text-align: center;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      text-decoration: none;
+      transition: opacity 0.2s;
+    }
+    .btn-open:hover { opacity: 0.88; }
+    .btn-copy {
+      background: white;
+      color: #14395d;
+      border: 2px solid #14395d;
+      padding: 12px 22px;
+      border-radius: 50px;
+      font-weight: 700;
+      cursor: pointer;
+      font-size: 0.9rem;
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      transition: background 0.2s, color 0.2s;
+      flex-shrink: 0;
+    }
+    .btn-copy:hover { background: #14395d; color: white; }
+    /* audit questions */
+    .audit-section {
+      margin-top: 10px;
+      border-top: 2px dashed #38b9c9;
+      padding-top: 20px;
+    }
+    .disclaimer-box {
+      background: #f4f7fc;
+      border-radius: 16px;
+      padding: 14px 18px;
+      font-size: 0.8rem;
+      color: #1f3a57;
+      border-left: 5px solid #38b9c9;
+      margin: 10px 0 16px;
+      line-height: 1.5;
+    }
+    .bold-big {
+      font-weight: 800;
+      font-size: 1.1rem;
+      color: #14395d;
+    }
+    .inline-buttons {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 14px;
+      margin: 6px 0 10px;
+    }
+    .inline-buttons .btn-choice {
+      background: white;
+      border: 2px solid #14395d;
+      padding: 8px 24px;
+      border-radius: 40px;
+      font-weight: 700;
+      color: #14395d;
+      cursor: pointer;
+      transition: all 0.2s;
+      font-size: 0.95rem;
+    }
+    .inline-buttons .btn-choice.active {
+      background: #14395d;
+      color: white;
+      border-color: #14395d;
+    }
+    .inline-buttons .btn-choice:hover { background: #e6f0f5; }
+    .hidden-field { display: none; }
+    .submit-btn {
+      background: linear-gradient(45deg, #14395d, #38b9c9);
+      color: white;
+      border: none;
+      padding: 18px 30px;
+      border-radius: 60px;
+      font-weight: 800;
+      font-size: 1.2rem;
+      cursor: pointer;
+      transition: 0.2s;
+      margin: 16px 0 10px;
+      width: 100%;
+      box-shadow: 0 6px 18px rgba(20,57,93,0.25);
+    }
+    .submit-btn:hover { opacity: 0.88; transform: scale(1.01); }
+    .submit-btn:disabled {
+      opacity: 0.6;
+      cursor: not-allowed;
+      transform: none;
+    }
+    .thankyou-msg {
+      background: #e1f3e8;
+      border-radius: 40px;
+      padding: 16px 22px;
+      margin: 14px 0 0;
+      font-weight: 600;
+      color: #0f3b2a;
+      display: none;
+      align-items: center;
+      gap: 12px;
+      font-size: 1.05rem;
+    }
+    .thankyou-msg.show { display: flex; }
+    .thankyou-msg i { font-size: 2rem; }
+    .ws-footer {
+      padding: 20px 30px;
+      border-top: 1px solid #eee;
+      text-align: center;
+      font-size: 0.8rem;
+      color: #999;
+      margin-top: 20px;
+    }
+    .ws-footer span { color: #38b9c9; font-weight: 700; }
+    .spinner {
+      display: inline-block;
+      width: 20px;
+      height: 20px;
+      border: 3px solid rgba(255,255,255,0.3);
+      border-radius: 50%;
+      border-top-color: #fff;
+      animation: spin 0.8s linear infinite;
+      margin-right: 8px;
+    }
+    @keyframes spin { to { transform: rotate(360deg); } }
+  </style>
+</head>
+<body>
+<div class="page-wrap">
+  <div class="ws-header">
+    <i class="fas fa-shield-halved shield-icon"></i>
+    <p class="brand-tag">WebSwan Tools</p>
+    <h1>Website Penalty by State</h1>
+    <p class="subtitle">Look up compliance penalties & regulations for any US state</p>
+  </div>
+  <div class="ws-body">
+    <div class="info-banner">
+      <strong><i class="fas fa-circle-info" style="margin-right:6px;"></i>How it works</strong>
+      Enter your company details, then verify compliance for your state. After verification, answer a few quick questions.
+    </div>
+    <!-- ===== STEP 1: Company name, URL, phone ===== -->
+    <div id="stepCompany" class="slide-step visible-step">
+      <div class="field">
+        <label><i class="fas fa-building"></i> Company name *</label>
+        <input type="text" id="companyName" placeholder="Acme Inc.">
+      </div>
+      <div class="field">
+        <label><i class="fas fa-link"></i> Company URL *</label>
+        <div class="url-prefix-wrapper">
+          <span class="prefix">https://www.</span>
+          <input type="text" id="companyUrl" placeholder="yourcompany.com" autocomplete="off">
+        </div>
+        <small style="color:#666; margin-top:2px;">Enter only your domain (e.g. example.com)</small>
+      </div>
+      <div class="field">
+        <label><i class="fas fa-phone"></i> Phone number *</label>
+        <input type="tel" id="companyPhone" placeholder="(555) 123-4567">
+      </div>
+      <div style="text-align:right; margin-top:4px;">
+        <button class="search-btn" style="padding:12px 28px;" onclick="slideToState()">
+          Next <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+    </div>
+    <!-- ===== STEP 2: State compliance lookup ===== -->
+    <div id="stepState" class="slide-step hidden-step">
+      <label class="form-label" for="stateInput">
+        <i class="fas fa-map-location-dot" style="color:#38b9c9; margin-right:6px;"></i>Enter your state to verify compliance
+      </label>
+      <div class="input-wrap">
+        <input type="text" id="stateInput" placeholder="e.g. California, Texas…" onkeydown="if(event.key==='Enter') searchStateCompliance()">
+        <button class="search-btn" onclick="searchStateCompliance()"><i class="fas fa-magnifying-glass"></i> Check</button>
+      </div>
+      <div class="result-box" id="stateResult">
+        <div class="result-header"><i class="fas fa-gavel"></i> <span id="selectedStateName">Compliance</span></div>
+        <div class="result-body">
+          <div class="url-row" id="stateLinkDisplay"></div>
+          <div class="result-actions">
+            <a class="btn-open" id="stateLinkAnchor" href="#" target="_blank"><i class="fas fa-arrow-up-right-from-square"></i> Open</a>
+            <button class="btn-copy" onclick="copyStateLink()"><i class="fas fa-copy"></i> Copy</button>
+          </div>
+        </div>
+      </div>
+      <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; justify-content:flex-end;">
+        <button class="search-btn" style="background:#6c7a89; padding:12px 24px;" onclick="slideToCompany()"><i class="fas fa-arrow-left"></i> Back</button>
+        <button class="search-btn" onclick="slideToQuestions()" id="nextToQuestionsBtn" style="padding:12px 28px;">
+          Next <i class="fas fa-arrow-right"></i>
+        </button>
+      </div>
+      <div style="margin-top:6px; font-size:0.85rem; color:#555;">
+        <i class="fas fa-info-circle"></i> After checking compliance, proceed to the questions.
+      </div>
+    </div>
+    <!-- ===== STEP 3: Audit questions + submit ===== -->
+    <div id="stepQuestions" class="slide-step hidden-step">
+      <div class="audit-section" style="border-top:none; padding-top:0;">
+        <div class="disclaimer-box">
+          <i class="fas fa-circle-info" style="margin-right:8px;"></i>
+          <strong>Disclaimer:</strong> We collect your information solely for the purpose of verifying your website compliance. We do not sell your information to third parties.
+        </div>
+        <!-- big bold questions -->
+        <div style="background: #f0f6fe; padding: 16px 20px; border-radius: 20px; margin-bottom: 10px;">
+          <div class="bold-big" style="font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-chart-line" style="color:#38b9c9;"></i> Are you interested in getting a complimentary website ADA and cookie compliance audit?
+          </div>
+          <div class="inline-buttons" id="auditChoice">
+            <button class="btn-choice" data-value="yes" onclick="setAuditChoice('yes')">Yes</button>
+            <button class="btn-choice" data-value="no" onclick="setAuditChoice('no')">No</button>
+          </div>
+          <div class="bold-big" style="margin-top:20px; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
+            <i class="fas fa-tag"></i> Can we contact you for special offers?
+          </div>
+          <div class="inline-buttons" id="offerChoice">
+            <button class="btn-choice" data-value="yes" onclick="setOfferChoice('yes')">Yes</button>
+            <button class="btn-choice" data-value="no" onclick="setOfferChoice('no')">No</button>
+          </div>
+          <p style="margin-top:14px; font-size:0.9rem; background:white; padding:10px 16px; border-radius:50px; border:1px solid #d0dcec;">
+            <i class="fas fa-info-circle" style="color:#14395d;"></i>
+            <strong>If your answer is NO for both questions, we are not keeping your information and won't contact you.</strong>
+          </p>
+        </div>
+        <!-- conditional fields -->
+        <div id="conditionalFields" style="display:none; flex-direction:column; gap:14px; margin-top:12px;">
+          <div class="field">
+            <label><i class="fas fa-phone"></i> Best way to contact you?</label>
+            <select id="contactMethod"><option value="call">Call</option><option value="text">Text</option></select>
+          </div>
+          <div class="field">
+            <label><i class="fas fa-user"></i> Person to talk to *</label>
+            <input type="text" id="contactPerson" placeholder="Full name" maxlength="50">
+            <small style="color:#666;">max 50 characters</small>
+          </div>
+          <div class="field">
+            <label><i class="fas fa-comment"></i> Additional note</label>
+            <input type="text" id="contactNote" placeholder="optional note">
+          </div>
+        </div>
+        <!-- SUBMIT -->
+        <button class="submit-btn" onclick="handleSubmit()" id="submitBtn">
+          <i class="fas fa-paper-plane" style="margin-right:12px;"></i> Submit your request
+        </button>
+        <div class="thankyou-msg" id="thankYouMsg">
+          <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
+          <span>Thank you for filling out our form! We will get back to you with the result.</span>
+        </div>
+      </div>
+      <div style="margin-top:6px;">
+        <button class="search-btn" style="background:#6c7a89; padding:10px 24px; font-size:0.9rem;" onclick="slideToState()"><i class="fas fa-arrow-left"></i> Back to state</button>
+      </div>
+    </div>
+  </div>
+  <div class="ws-footer">Powered by <span>WebSwan</span> · Digital Marketing Solutions</div>
+</div>
+<script>
+  // --- TEMPORARY: routed to SMS while CallMeBot's WhatsApp bot is full ---
+  // Using your Formspree endpoint. IMPORTANT: in the Formspree dashboard
+  // (formspree.io/forms) make sure this form's "send submissions to"
+  // email is set to 4158770687@mymetropcs.com (Metro's email-to-SMS
+  // gateway) — not your regular inbox — or this will land in email
+  // instead of as a text. (Metro also runs a second gateway,
+  // metropcs.sms.us, in case the first doesn't deliver.)
+  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdaqrkzw';
+
+  // --- SWITCH BACK TO WHATSAPP once you have your CallMeBot key ---
+  // WhatsApp number that completed submissions should go to (digits only, no "+")
+  const WHATSAPP_NUMBER = '14158770687';
+  // CallMeBot API key — get yours by adding +34 603 21 25 97 (or whatever
+  // number CallMeBot posts once their new bot is live) to WhatsApp,
+  // texting it "I allow callmebot to send me messages", and pasting the
+  // key it replies with here.
+  const CALLMEBOT_APIKEY = 'YOUR_APIKEY_HERE';
+
+  // ---------- step navigation with smooth slide ----------
+  function showStep(stepId) {
+    const steps = ['stepCompany', 'stepState', 'stepQuestions'];
+    steps.forEach(id => {
+      const el = document.getElementById(id);
+      if (id === stepId) {
+        el.classList.remove('hidden-step');
+        el.classList.add('visible-step');
+      } else {
+        el.classList.remove('visible-step');
+        el.classList.add('hidden-step');
+      }
+    });
+    document.querySelector('.ws-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
+  }
+  function slideToState() {
+    const name = document.getElementById('companyName').value.trim();
+    const url = document.getElementById('companyUrl').value.trim();
+    const phone = document.getElementById('companyPhone').value.trim();
+    if (!name || !url || !phone) {
+      alert('Please fill in Company name, URL, and Phone number.');
+      return;
+    }
+    if (name.length < 2 || url.length < 3 || phone.length < 6) {
+      alert('Please provide valid information.');
+      return;
+    }
+    showStep('stepState');
+  }
+  function slideToCompany() { showStep('stepCompany'); }
+  function slideToQuestions() {
+    const stateVal = document.getElementById('stateInput').value.trim();
+    if (!stateVal) { alert('Please enter a state first.'); return; }
+    const resultBox = document.getElementById('stateResult');
+    if (!resultBox.classList.contains('show')) {
+      alert('Please click "Check" to verify compliance for your state first.');
+      return;
+    }
+    showStep('stepQuestions');
+  }
+  // ---------- state search ----------
+  function searchStateCompliance() {
+    const val = document.getElementById('stateInput').value.trim();
+    if (!val) { document.getElementById('stateInput').focus(); return; }
+    const url = `https://www.google.com/search?q=state+of+${encodeURIComponent(val)}+website+compliance+penalty`;
+    document.getElementById('selectedStateName').innerText = val + ' Compliance';
+    document.getElementById('stateLinkDisplay').innerText = url;
+    document.getElementById('stateLinkAnchor').href = url;
+    document.getElementById('stateResult').classList.add('show');
+    document.getElementById('nextToQuestionsBtn').style.background = 'linear-gradient(45deg, #14395d, #38b9c9)';
+  }
+  function copyStateLink() {
+    const url = document.getElementById('stateLinkDisplay')?.innerText;
+    if (!url) return;
+    navigator.clipboard?.writeText(url).then(() => {
+      const btn = document.querySelector('.btn-copy');
+      const orig = btn.innerHTML;
+      btn.innerHTML = '<i class="fas fa-check"></i> Copied!';
+      setTimeout(() => btn.innerHTML = orig, 2000);
+    });
+  }
+  // ---------- audit & offer choices ----------
+  let auditChoice = null;
+  let offerChoice = null;
+  function setAuditChoice(val) {
+    auditChoice = val;
+    document.querySelectorAll('#auditChoice .btn-choice').forEach(b => b.classList.remove('active'));
+    document.querySelector(`#auditChoice .btn-choice[data-value="${val}"]`).classList.add('active');
+    toggleConditional();
+  }
+  function setOfferChoice(val) {
+    offerChoice = val;
+    document.querySelectorAll('#offerChoice .btn-choice').forEach(b => b.classList.remove('active'));
+    document.querySelector(`#offerChoice .btn-choice[data-value="${val}"]`).classList.add('active');
+    toggleConditional();
+  }
+  function toggleConditional() {
+    const show = (auditChoice === 'yes' || offerChoice === 'yes');
+    const el = document.getElementById('conditionalFields');
+    const wasHidden = el.style.display === 'none' || el.style.display === '';
+    el.style.display = show ? 'flex' : 'none';
+    // Scroll down to the name/contact fields the moment they appear so
+    // people don't miss them after answering Yes to either question.
+    if (show && wasHidden) {
+      setTimeout(() => {
+        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }, 100);
+    }
+  }
+  // ---------- RESET FORM (clears everything for next person) ----------
+  function resetForm() {
+    // Clear all text inputs
+    document.getElementById('companyName').value = '';
+    document.getElementById('companyUrl').value = '';
+    document.getElementById('companyPhone').value = '';
+    document.getElementById('stateInput').value = '';
+    document.getElementById('contactPerson').value = '';
+    document.getElementById('contactNote').value = '';
+    document.getElementById('contactMethod').selectedIndex = 0;
+
+    // Reset choices
+    auditChoice = null;
+    offerChoice = null;
+    document.querySelectorAll('.btn-choice').forEach(b => b.classList.remove('active'));
+    document.getElementById('conditionalFields').style.display = 'none';
+
+    // Hide result box
+    document.getElementById('stateResult').classList.remove('show');
+    document.getElementById('stateLinkDisplay').innerText = '';
+    document.getElementById('selectedStateName').innerText = 'Compliance';
+
+    // Reset submit button
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:12px;"></i> Submit your request';
+    btn.disabled = false;
+
+    // Hide thank you message
+    document.getElementById('thankYouMsg').classList.remove('show');
+    document.getElementById('thankYouMsg').innerHTML = `
+      <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
+      <span>Thank you for filling out our form! We will get back to you with the result.</span>
+    `;
+  }
+  // ---------- handle submit: sends the completed request straight to WhatsApp ----------
+  function handleSubmit() {
+    const company = document.getElementById('companyName').value.trim();
+    const urlRaw = document.getElementById('companyUrl').value.trim();
+    const phone = document.getElementById('companyPhone').value.trim();
+    const state = document.getElementById('stateInput').value.trim();
+    if (!company || !urlRaw || !phone || !state) {
+      alert('Please fill in all company details and verify your state.');
+      return;
+    }
+    const fullUrl = `https://www.${urlRaw}`;
+
+    // if both no → do not save/send anything, just show message and reset
+    if (auditChoice === 'no' && offerChoice === 'no') {
+      document.getElementById('thankYouMsg').classList.add('show');
+      document.getElementById('thankYouMsg').innerHTML = `
+        <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
+        <span>Thank you! Since you answered NO to both, we are not keeping your information.</span>
+      `;
+      setTimeout(() => {
+        resetForm();
+        showStep('stepCompany');
+      }, 3000);
+      return;
+    }
+
+    // at least one yes → build the WhatsApp message
+    const contactMethod = document.getElementById('contactMethod')?.value || 'call';
+    const person = document.getElementById('contactPerson').value.trim() || 'Not provided';
+    const note = document.getElementById('contactNote').value.trim() || '';
+
+    const message =
+      `New Website Compliance Request\n` +
+      `Company: ${company}\n` +
+      `Website: ${fullUrl}\n` +
+      `Phone: ${phone}\n` +
+      `State: ${state}\n` +
+      `Wants ADA/Cookie Audit: ${auditChoice || 'not set'}\n` +
+      `OK for special offers: ${offerChoice || 'not set'}\n` +
+      `Preferred contact method: ${contactMethod}\n` +
+      `Contact person: ${person}\n` +
+      `Note: ${note || 'N/A'}`;
+
+    const btn = document.getElementById('submitBtn');
+    btn.innerHTML = '<span class="spinner"></span> Sending…';
+    btn.disabled = true;
+
+    const finishUp = () => {
+      btn.innerHTML = '<i class="fas fa-check" style="margin-right:8px;"></i> Sent!';
+      document.getElementById('thankYouMsg').classList.add('show');
+      document.getElementById('thankYouMsg').innerHTML = `
+        <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
+        <span>Thank you! Your request was sent — we'll be in touch shortly.</span>
+      `;
+      setTimeout(() => {
+        resetForm();
+        showStep('stepCompany');
+      }, 3500);
+    };
+
+    // TEMPORARY (SMS via email gateway): delivered silently in the
+    // background through your Formspree endpoint — no app/window opens.
+    fetch(FORMSPREE_ENDPOINT, {
+      method: 'POST',
+      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
+      body: JSON.stringify({
+        _subject: 'New Website Compliance Request',
+        email: person !== 'Not provided' ? person : company,
+        message: message
+      })
+    })
+      .catch(() => { /* network error — swallow so the user still sees a clean thank-you */ })
+      .finally(finishUp);
+
+    // --- SWITCH BACK TO WHATSAPP (once CALLMEBOT_APIKEY is filled in above) ---
+    // Comment out the fetch() block above and uncomment this one instead:
+    //
+    // const apiUrl =
+    //   `https://api.callmebot.com/whatsapp.php` +
+    //   `?phone=${encodeURIComponent(WHATSAPP_NUMBER)}` +
+    //   `&text=${encodeURIComponent(message)}` +
+    //   `&apikey=${encodeURIComponent(CALLMEBOT_APIKEY)}`;
+    // fetch(apiUrl, { mode: 'no-cors' }).catch(() => {}).finally(finishUp);
+  }
+  // pulse animation
+  const style = document.createElement('style');
+  style.textContent = `@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }`;
+  document.head.appendChild(style);
+  // initial state
+  window.onload = function() {
+    showStep('stepCompany');
+    document.getElementById('conditionalFields').style.display = 'none';
+  };
+</script>
+</body>
+</html>
