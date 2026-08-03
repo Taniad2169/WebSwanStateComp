@@ -7,7 +7,6 @@
   <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
   <style>
     * { margin: 0; padding: 0; box-sizing: border-box; }
-    html { scroll-behavior: smooth; }
     html, body {
       width: 100%;
       min-height: 100vh;
@@ -248,13 +247,12 @@
     }
     .result-body { padding: 16px 20px; background: #f9f9f9; }
     .url-row {
-      background: linear-gradient(135deg, #14395d, #1c4d78);
-      border: 2px solid #14395d;
+      background: white;
+      border: 2px solid #e0e0e0;
       border-radius: 10px;
       padding: 10px 16px;
-      font-size: 0.85rem;
-      color: snow;
-      font-weight: 700;
+      font-size: 0.8rem;
+      color: #555;
       word-break: break-all;
       margin-bottom: 14px;
       line-height: 1.5;
@@ -300,6 +298,7 @@
       flex-shrink: 0;
     }
     .btn-copy:hover { background: #14395d; color: white; }
+
     /* audit questions */
     .audit-section {
       margin-top: 10px;
@@ -399,6 +398,50 @@
       margin-right: 8px;
     }
     @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* ADA Resource Button */
+    .ada-resource-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: linear-gradient(45deg, #1a6b3c, #2ecc71);
+      color: white;
+      text-decoration: none;
+      padding: 14px 24px;
+      border-radius: 50px;
+      font-weight: 700;
+      font-size: 0.95rem;
+      margin: 10px 0 6px;
+      transition: all 0.3s ease;
+      box-shadow: 0 4px 15px rgba(46, 204, 113, 0.3);
+      border: none;
+      cursor: pointer;
+      width: 100%;
+      justify-content: center;
+      text-align: center;
+    }
+    .ada-resource-btn:hover {
+      transform: translateY(-2px);
+      box-shadow: 0 6px 25px rgba(46, 204, 113, 0.4);
+      opacity: 0.92;
+    }
+    .ada-resource-btn i {
+      font-size: 1.2rem;
+    }
+    .ada-section {
+      margin: 20px 0 10px;
+      padding: 16px;
+      background: #f0f9f4;
+      border-radius: 16px;
+      border: 2px solid #2ecc71;
+    }
+    .ada-section .label {
+      font-weight: 600;
+      color: #1a6b3c;
+      font-size: 0.85rem;
+      display: block;
+      margin-bottom: 6px;
+    }
   </style>
 </head>
 <body>
@@ -414,6 +457,7 @@
       <strong><i class="fas fa-circle-info" style="margin-right:6px;"></i>How it works</strong>
       Enter your company details, then verify compliance for your state. After verification, answer a few quick questions.
     </div>
+
     <!-- ===== STEP 1: Company name, URL, phone ===== -->
     <div id="stepCompany" class="slide-step visible-step">
       <div class="field">
@@ -430,7 +474,7 @@
       </div>
       <div class="field">
         <label><i class="fas fa-phone"></i> Phone number *</label>
-        <input type="tel" id="companyPhone" placeholder="(555) 123-4567">
+        <input type="tel" id="companyPhone" placeholder="+1 415 877 0687">
       </div>
       <div style="text-align:right; margin-top:4px;">
         <button class="search-btn" style="padding:12px 28px;" onclick="slideToState()">
@@ -438,6 +482,7 @@
         </button>
       </div>
     </div>
+
     <!-- ===== STEP 2: State compliance lookup ===== -->
     <div id="stepState" class="slide-step hidden-step">
       <label class="form-label" for="stateInput">
@@ -457,6 +502,16 @@
           </div>
         </div>
       </div>
+
+      <!-- ADA Resource Button -->
+      <div class="ada-section">
+        <span class="label"><i class="fas fa-universal-access"></i> ADA General Information</span>
+        <a href="https://www.ada.gov/resources/2024-03-08-web-rule/" target="_blank" rel="noopener" class="ada-resource-btn">
+          <i class="fas fa-file-pdf"></i>
+          Fact Sheet: New Rule on the Accessibility of Web Content and Mobile Apps Provided by State and Local Governments
+        </a>
+      </div>
+
       <div style="display:flex; gap:12px; margin-top:16px; flex-wrap:wrap; justify-content:flex-end;">
         <button class="search-btn" style="background:#6c7a89; padding:12px 24px;" onclick="slideToCompany()"><i class="fas fa-arrow-left"></i> Back</button>
         <button class="search-btn" onclick="slideToQuestions()" id="nextToQuestionsBtn" style="padding:12px 28px;">
@@ -467,6 +522,7 @@
         <i class="fas fa-info-circle"></i> After checking compliance, proceed to the questions.
       </div>
     </div>
+
     <!-- ===== STEP 3: Audit questions + submit ===== -->
     <div id="stepQuestions" class="slide-step hidden-step">
       <div class="audit-section" style="border-top:none; padding-top:0;">
@@ -474,6 +530,7 @@
           <i class="fas fa-circle-info" style="margin-right:8px;"></i>
           <strong>Disclaimer:</strong> We collect your information solely for the purpose of verifying your website compliance. We do not sell your information to third parties.
         </div>
+
         <!-- big bold questions -->
         <div style="background: #f0f6fe; padding: 16px 20px; border-radius: 20px; margin-bottom: 10px;">
           <div class="bold-big" style="font-size:1.2rem; display:flex; align-items:center; gap:8px;">
@@ -483,6 +540,7 @@
             <button class="btn-choice" data-value="yes" onclick="setAuditChoice('yes')">Yes</button>
             <button class="btn-choice" data-value="no" onclick="setAuditChoice('no')">No</button>
           </div>
+
           <div class="bold-big" style="margin-top:20px; font-size:1.2rem; display:flex; align-items:center; gap:8px;">
             <i class="fas fa-tag"></i> Can we contact you for special offers?
           </div>
@@ -490,11 +548,13 @@
             <button class="btn-choice" data-value="yes" onclick="setOfferChoice('yes')">Yes</button>
             <button class="btn-choice" data-value="no" onclick="setOfferChoice('no')">No</button>
           </div>
+
           <p style="margin-top:14px; font-size:0.9rem; background:white; padding:10px 16px; border-radius:50px; border:1px solid #d0dcec;">
             <i class="fas fa-info-circle" style="color:#14395d;"></i>
             <strong>If your answer is NO for both questions, we are not keeping your information and won't contact you.</strong>
           </p>
         </div>
+
         <!-- conditional fields -->
         <div id="conditionalFields" style="display:none; flex-direction:column; gap:14px; margin-top:12px;">
           <div class="field">
@@ -511,10 +571,12 @@
             <input type="text" id="contactNote" placeholder="optional note">
           </div>
         </div>
+
         <!-- SUBMIT -->
         <button class="submit-btn" onclick="handleSubmit()" id="submitBtn">
           <i class="fas fa-paper-plane" style="margin-right:12px;"></i> Submit your request
         </button>
+
         <div class="thankyou-msg" id="thankYouMsg">
           <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
           <span>Thank you for filling out our form! We will get back to you with the result.</span>
@@ -524,28 +586,12 @@
         <button class="search-btn" style="background:#6c7a89; padding:10px 24px; font-size:0.9rem;" onclick="slideToState()"><i class="fas fa-arrow-left"></i> Back to state</button>
       </div>
     </div>
+
   </div>
   <div class="ws-footer">Powered by <span>WebSwan</span> · Digital Marketing Solutions</div>
 </div>
+
 <script>
-  // --- TEMPORARY: routed to SMS while CallMeBot's WhatsApp bot is full ---
-  // Using your Formspree endpoint. IMPORTANT: in the Formspree dashboard
-  // (formspree.io/forms) make sure this form's "send submissions to"
-  // email is set to 4158770687@mymetropcs.com (Metro's email-to-SMS
-  // gateway) — not your regular inbox — or this will land in email
-  // instead of as a text. (Metro also runs a second gateway,
-  // metropcs.sms.us, in case the first doesn't deliver.)
-  const FORMSPREE_ENDPOINT = 'https://formspree.io/f/xdaqrkzw';
-
-  // --- SWITCH BACK TO WHATSAPP once you have your CallMeBot key ---
-  // WhatsApp number that completed submissions should go to (digits only, no "+")
-  const WHATSAPP_NUMBER = '14158770687';
-  // CallMeBot API key — get yours by adding +34 603 21 25 97 (or whatever
-  // number CallMeBot posts once their new bot is live) to WhatsApp,
-  // texting it "I allow callmebot to send me messages", and pasting the
-  // key it replies with here.
-  const CALLMEBOT_APIKEY = 'YOUR_APIKEY_HERE';
-
   // ---------- step navigation with smooth slide ----------
   function showStep(stepId) {
     const steps = ['stepCompany', 'stepState', 'stepQuestions'];
@@ -561,6 +607,7 @@
     });
     document.querySelector('.ws-body').scrollIntoView({ behavior: 'smooth', block: 'start' });
   }
+
   function slideToState() {
     const name = document.getElementById('companyName').value.trim();
     const url = document.getElementById('companyUrl').value.trim();
@@ -575,7 +622,9 @@
     }
     showStep('stepState');
   }
+
   function slideToCompany() { showStep('stepCompany'); }
+
   function slideToQuestions() {
     const stateVal = document.getElementById('stateInput').value.trim();
     if (!stateVal) { alert('Please enter a state first.'); return; }
@@ -586,6 +635,7 @@
     }
     showStep('stepQuestions');
   }
+
   // ---------- state search ----------
   function searchStateCompliance() {
     const val = document.getElementById('stateInput').value.trim();
@@ -597,6 +647,7 @@
     document.getElementById('stateResult').classList.add('show');
     document.getElementById('nextToQuestionsBtn').style.background = 'linear-gradient(45deg, #14395d, #38b9c9)';
   }
+
   function copyStateLink() {
     const url = document.getElementById('stateLinkDisplay')?.innerText;
     if (!url) return;
@@ -607,34 +658,31 @@
       setTimeout(() => btn.innerHTML = orig, 2000);
     });
   }
+
   // ---------- audit & offer choices ----------
   let auditChoice = null;
   let offerChoice = null;
+
   function setAuditChoice(val) {
     auditChoice = val;
     document.querySelectorAll('#auditChoice .btn-choice').forEach(b => b.classList.remove('active'));
     document.querySelector(`#auditChoice .btn-choice[data-value="${val}"]`).classList.add('active');
     toggleConditional();
   }
+
   function setOfferChoice(val) {
     offerChoice = val;
     document.querySelectorAll('#offerChoice .btn-choice').forEach(b => b.classList.remove('active'));
     document.querySelector(`#offerChoice .btn-choice[data-value="${val}"]`).classList.add('active');
     toggleConditional();
   }
+
   function toggleConditional() {
     const show = (auditChoice === 'yes' || offerChoice === 'yes');
     const el = document.getElementById('conditionalFields');
-    const wasHidden = el.style.display === 'none' || el.style.display === '';
     el.style.display = show ? 'flex' : 'none';
-    // Scroll down to the name/contact fields the moment they appear so
-    // people don't miss them after answering Yes to either question.
-    if (show && wasHidden) {
-      setTimeout(() => {
-        el.scrollIntoView({ behavior: 'smooth', block: 'center' });
-      }, 100);
-    }
   }
+
   // ---------- RESET FORM (clears everything for next person) ----------
   function resetForm() {
     // Clear all text inputs
@@ -645,23 +693,23 @@
     document.getElementById('contactPerson').value = '';
     document.getElementById('contactNote').value = '';
     document.getElementById('contactMethod').selectedIndex = 0;
-
+    
     // Reset choices
     auditChoice = null;
     offerChoice = null;
     document.querySelectorAll('.btn-choice').forEach(b => b.classList.remove('active'));
     document.getElementById('conditionalFields').style.display = 'none';
-
+    
     // Hide result box
     document.getElementById('stateResult').classList.remove('show');
     document.getElementById('stateLinkDisplay').innerText = '';
     document.getElementById('selectedStateName').innerText = 'Compliance';
-
+    
     // Reset submit button
     const btn = document.getElementById('submitBtn');
     btn.innerHTML = '<i class="fas fa-paper-plane" style="margin-right:12px;"></i> Submit your request';
     btn.disabled = false;
-
+    
     // Hide thank you message
     document.getElementById('thankYouMsg').classList.remove('show');
     document.getElementById('thankYouMsg').innerHTML = `
@@ -669,25 +717,29 @@
       <span>Thank you for filling out our form! We will get back to you with the result.</span>
     `;
   }
-  // ---------- handle submit: sends the completed request straight to WhatsApp ----------
+
+  // ---------- handle submit ----------
   function handleSubmit() {
     const company = document.getElementById('companyName').value.trim();
     const urlRaw = document.getElementById('companyUrl').value.trim();
     const phone = document.getElementById('companyPhone').value.trim();
     const state = document.getElementById('stateInput').value.trim();
+
     if (!company || !urlRaw || !phone || !state) {
       alert('Please fill in all company details and verify your state.');
       return;
     }
+
     const fullUrl = `https://www.${urlRaw}`;
 
-    // if both no → do not save/send anything, just show message and reset
+    // if both no → do not save, just show message and reset
     if (auditChoice === 'no' && offerChoice === 'no') {
       document.getElementById('thankYouMsg').classList.add('show');
       document.getElementById('thankYouMsg').innerHTML = `
         <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
         <span>Thank you! Since you answered NO to both, we are not keeping your information.</span>
       `;
+      // Reset after 3 seconds
       setTimeout(() => {
         resetForm();
         showStep('stepCompany');
@@ -695,68 +747,54 @@
       return;
     }
 
-    // at least one yes → build the WhatsApp message
+    // at least one yes → prepare data
     const contactMethod = document.getElementById('contactMethod')?.value || 'call';
     const person = document.getElementById('contactPerson').value.trim() || 'Not provided';
     const note = document.getElementById('contactNote').value.trim() || '';
 
-    const message =
-      `New Website Compliance Request\n` +
-      `Company: ${company}\n` +
-      `Website: ${fullUrl}\n` +
-      `Phone: ${phone}\n` +
-      `State: ${state}\n` +
-      `Wants ADA/Cookie Audit: ${auditChoice || 'not set'}\n` +
-      `OK for special offers: ${offerChoice || 'not set'}\n` +
-      `Preferred contact method: ${contactMethod}\n` +
-      `Contact person: ${person}\n` +
-      `Note: ${note || 'N/A'}`;
+    const payload = {
+      company,
+      url: fullUrl,
+      phone,
+      state,
+      audit: auditChoice || 'not set',
+      offers: offerChoice || 'not set',
+      contactMethod,
+      person,
+      note
+    };
 
+    // Show loading state
     const btn = document.getElementById('submitBtn');
-    btn.innerHTML = '<span class="spinner"></span> Sending…';
+    btn.innerHTML = '<span class="spinner"></span> Sending...';
     btn.disabled = true;
 
-    const finishUp = () => {
-      btn.innerHTML = '<i class="fas fa-check" style="margin-right:8px;"></i> Sent!';
+    // Simulate sending data (replace with actual API call)
+    setTimeout(() => {
+      console.log('📦 Compliance request saved:', payload);
+      
+      // Show success
       document.getElementById('thankYouMsg').classList.add('show');
       document.getElementById('thankYouMsg').innerHTML = `
         <i class="fas fa-face-smile" style="font-size:2rem; animation: pulse 1.2s infinite;"></i>
-        <span>Thank you! Your request was sent — we'll be in touch shortly.</span>
+        <span>Thank you for filling out our form! We will get back to you with the result.</span>
       `;
+      btn.innerHTML = '<i class="fas fa-check" style="margin-right:8px;"></i> Submitted!';
+      btn.disabled = false;
+      
+      // Reset everything after 3.5 seconds
       setTimeout(() => {
         resetForm();
         showStep('stepCompany');
       }, 3500);
-    };
-
-    // TEMPORARY (SMS via email gateway): delivered silently in the
-    // background through your Formspree endpoint — no app/window opens.
-    fetch(FORMSPREE_ENDPOINT, {
-      method: 'POST',
-      headers: { 'Content-Type': 'application/json', 'Accept': 'application/json' },
-      body: JSON.stringify({
-        _subject: 'New Website Compliance Request',
-        email: person !== 'Not provided' ? person : company,
-        message: message
-      })
-    })
-      .catch(() => { /* network error — swallow so the user still sees a clean thank-you */ })
-      .finally(finishUp);
-
-    // --- SWITCH BACK TO WHATSAPP (once CALLMEBOT_APIKEY is filled in above) ---
-    // Comment out the fetch() block above and uncomment this one instead:
-    //
-    // const apiUrl =
-    //   `https://api.callmebot.com/whatsapp.php` +
-    //   `?phone=${encodeURIComponent(WHATSAPP_NUMBER)}` +
-    //   `&text=${encodeURIComponent(message)}` +
-    //   `&apikey=${encodeURIComponent(CALLMEBOT_APIKEY)}`;
-    // fetch(apiUrl, { mode: 'no-cors' }).catch(() => {}).finally(finishUp);
+    }, 1200);
   }
+
   // pulse animation
   const style = document.createElement('style');
   style.textContent = `@keyframes pulse { 0% { transform: scale(1); } 50% { transform: scale(1.25); } 100% { transform: scale(1); } }`;
   document.head.appendChild(style);
+
   // initial state
   window.onload = function() {
     showStep('stepCompany');
