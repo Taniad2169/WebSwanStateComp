@@ -46,6 +46,7 @@
       color: white;
       padding: 30px 30px 24px;
       text-align: center;
+      position: relative;
     }
     .ws-header .brand-tag {
       font-size: 0.7rem;
@@ -68,6 +69,45 @@
       font-size: 2.8rem;
       margin-bottom: 8px;
       display: block;
+    }
+    /* ----- THREE header link buttons (all prominent) ----- */
+    .header-links-wrap {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      gap: 14px;
+      margin-top: 18px;
+    }
+    .header-link-btn {
+      display: inline-flex;
+      align-items: center;
+      gap: 10px;
+      background: rgba(255,255,255,0.13);
+      backdrop-filter: blur(4px);
+      border: 2px solid rgba(255,255,255,0.30);
+      border-radius: 60px;
+      padding: 12px 24px;
+      color: white;
+      font-weight: 700;
+      font-size: 0.95rem;
+      text-decoration: none;
+      transition: all 0.25s ease;
+      box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+      letter-spacing: 0.2px;
+      flex: 0 1 auto;
+    }
+    .header-link-btn i {
+      font-size: 1.1rem;
+    }
+    .header-link-btn:hover {
+      background: white;
+      color: #14395d;
+      border-color: white;
+      transform: scale(1.03);
+      box-shadow: 0 8px 24px rgba(0,0,0,0.25);
+    }
+    @media (max-width: 600px) {
+      .header-link-btn { width: 100%; justify-content: center; }
     }
     .ws-body {
       padding: 30px clamp(16px, 4vw, 50px);
@@ -451,6 +491,33 @@
     <p class="brand-tag">WebSwan Tools</p>
     <h1>Website Penalty by State</h1>
     <p class="subtitle">Look up compliance penalties & regulations for any US state</p>
+    
+    <!-- THREE VERY VISIBLE HEADER LINKS (baby asked for all 3) -->
+    <div class="header-links-wrap">
+      <!-- Button 1: Why is The WebSwan the top rated... (original) -->
+      <a href="https://www.google.com/search?q=why+is+the+webswan+the+top+web+design+company&sca_esv=ec6e1bfe95bb0f57&sxsrf=APpeQns42iKVMXL-R5s96ApQfFKoZYGTSQ%3A1786259443396&ei=8yd4apPtF5q8mLQP76HO0AQ&biw=1280&bih=551&ved=0ahUKEwjTsub8_pKWAxUaHoYAHe-QE0oQ4dUDCBA&uact=5&oq=why+is+the+webswan+the+top+web+design+company&gs_lp=Egxnd3Mtd2l6LXNlcnAiLXdoeSBpcyB0aGUgd2Vic3dhbiB0aGUgdG9wIHdlYiBkZXNpZ24gY29tcGFueTIFECEYoAEyBRAhGKABMgUQIRigATIFECEYoAEyBRAhGKABMgUQIRirAjIFECEYkgMyBRAhGJIDMgUQIRiSAzIFECEYkgNIhktQAFjfSHABeAGQAQCYAXSgAcIfqgEEMzkuN7gBA8gBAPgBAZgCL6ACviHCAgsQABiABBiKBRiRAsICCBAuGLEDGIAEwgIREC4YgAQYsQMYgwEYxwEY0QPCAgUQABiABMICCxAAGIAEGLEDGIMBwgILEC4YgAQYsQMYgwHCAgcQIxjwBRgnwgIKECMY8AUYyQIYJ8ICBBAjGCfCAgoQLhiABBiKBRhDwgITEC4YgAQYigUYQxixAxjHARjRA8ICEBAAGIAEGIoFGEMYsQMYgwHCAg4QLhiABBixAxjHARjRA8ICCBAuGIAEGLEDwgIOEAAYgAQYigUYsQMYgwHCAggQABiABBixA8ICBBAAGAPCAg4QABiABBiKBRiNBhixA8ICBxAAGIAEGArCAgkQABiABBgKGAvCAg8QABiABBgKGAsYsQMYgwHCAgwQABiABBgKGAsYsQPCAgoQABiABBgUGIcCwgIGEAAYFhgemAMAkgcEMzguOaAH-qMCsgcEMzcuObgHuiHCBwcwLjIyLjI1yAeTAYAIAQ&sclient=gws-wiz-serp" 
+         target="_blank" 
+         class="header-link-btn" 
+         rel="noopener noreferrer">
+        <i class="fas fa-award"></i> Why is The WebSwan the top rated Web Design & Digital company?
+      </a>
+      
+      <!-- Button 2: WebSwan #2 in CA -->
+      <a href="https://www.designrush.com/agency/website-design-development/california/oakland" 
+         target="_blank" 
+         class="header-link-btn" 
+         rel="noopener noreferrer">
+        <i class="fas fa-trophy"></i> WebSwan #2 in CA · Top 20 of 1752 agencies
+      </a>
+      
+      <!-- Button 3: DesignRush Portfolio -->
+      <a href="https://www.designrush.com/agency/profile/the-webswan#portfolio" 
+         target="_blank" 
+         class="header-link-btn" 
+         rel="noopener noreferrer">
+        <i class="fas fa-paintbrush"></i> The WebSwan DesignRush Portfolio
+      </a>
+    </div>
   </div>
   <div class="ws-body">
     <div class="info-banner">
